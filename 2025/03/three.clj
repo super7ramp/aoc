@@ -9,19 +9,7 @@
   (->> (str/split-lines input)
        (map parse-bank)))
 
-(defn- comparing [{by :by, reversed? :reversed?, then-compare :then}]
-  (fn [a b]
-    (let [comparison (if reversed?
-                       (compare (by b) (by a))
-                       (compare (by a) (by b)))]
-      (if (and (zero? comparison) (some? then-compare))
-        (then-compare a b)
-        comparison))))
-
 (defrecord IndexedBattery [index joltage])
-
-(def ^:private comparing-battery-by-joltage-then-by-index-reversed
-  (comparing {:by :joltage :then (comparing {:by :index :reversed? true})}))
 
 (defn- pow [base exp]
   (reduce * (repeat exp base)))
@@ -34,7 +22,7 @@
         joltage
         (let [search-end (- battery-count (- turned-on-battery-count selected-count 1))
               joltest-battery (->> (subvec indexed-batteries search-start search-end)
-                                   (sort comparing-battery-by-joltage-then-by-index-reversed)
+                                   (sort-by (juxt :joltage (comp - :index)))
                                    last)
               added-joltage (* (:joltage joltest-battery) (pow 10 (- turned-on-battery-count selected-count 1)))]
           (recur (inc selected-count)
