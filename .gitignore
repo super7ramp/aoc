@@ -7,8 +7,10 @@ out
 **/target/
 
 # Clojure stuff
+.calva
 .cpcache
 .clj-kondo
+.lsp/.cache
 .nrepl-port
 deps.edn
 
