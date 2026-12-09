@@ -8,8 +8,8 @@
                       (mapcat (fn [[from tos]] (map #(vector from %) (str/split tos #","))))
                       (reduce (fn [connections [from to]]
                                 (-> connections
-                                    (update from #(conj % to))
-                                    (update to #(conj % from))))
+                                    (update from conj to)
+                                    (update to conj from)))
                               {})))
 (def light-ids (set (keys connections)))
 
