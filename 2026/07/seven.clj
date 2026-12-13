@@ -12,8 +12,7 @@
         distance (mapv parse-long (str/split distance #","))]
     [distance from]))
 
-(defn parse-instruction
-  [instruction]
+(defn parse-instruction [instruction]
   (let [[name location] (str/split instruction #" is ")]
     [name (cond
             (str/starts-with? location "at ")
@@ -23,20 +22,19 @@
             [:between (parse-between location)]
 
             :else
-            (let [[distance from] (parse-distance-from location)]
-              [:distance-from [from distance]]))]))
+            [:distance-from (parse-distance-from location)])]))
 
 (def instructions
   "
    Once parsed, instructions look like this:
    ```
     {\"A\" [:position [10606 13707]],
-     \"B\" [:distance-from [\"A\" [17 -161]]],
-     \"C\" [:distance-from [\"D\" [-91 60]]],
+     \"B\" [:distance-from [[17 -161] \"A\"]],
+     \"C\" [:distance-from [[-91 60] \"D\"]],
      \"D\" [:between [\"E\" \"B\"]],
      \"E\" [:position [10379 13888]],
      \"F\" [:position [9960 13817]],
-     \"G\" [:distance-from [\"H\" [0 0]]],
+     \"G\" [:distance-from [[0 0] \"H\"]],
      \"SHOVEL\" [:between [\"F\" \"C\"]]}
    ```
    "
@@ -53,9 +51,8 @@
   pos)
 
 (defmethod evaluate :distance-from
-  [[_ [from [d-row d-col]]] instruction-map]
-  (let [from-instruction  (get instruction-map from)
-        [from-row from-col] (evaluate from-instruction instruction-map)]
+  [[_ [[d-row d-col] from]] instruction-map]
+  (let [[from-row from-col] (evaluate (get instruction-map from) instruction-map)]
     [(+ from-row d-row) (+ from-col d-col)]))
 
 (defmethod evaluate :between
