@@ -12,8 +12,8 @@
     (+ surface-area slack)))
 
 (defn required-ribbon [[l w h]]
-  (let  [wrapping (* 2 (min (+ l w) (+ w h) (+ h l)))
-         bow (* l w h)]
+  (let [wrapping (* 2 (min (+ l w) (+ w h) (+ h l)))
+        bow (* l w h)]
     (+ wrapping bow)))
 
 ; part 1
