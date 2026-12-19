@@ -15,7 +15,7 @@
     \"Belfast\" {\"London\" 518, \"Dublin\" 141}}
    ```
    "
-  (->> (slurp "2015/09/input-example.txt")
+  (->> (slurp "2015/09/input.txt")
        (str/split-lines)
        (map parse-distance)
        (reduce (fn [acc [from to dist]]
@@ -33,8 +33,8 @@
 
 (defn permutations [coll]
   (if (next coll)
-    (for [item coll, rest (permutations (disj coll item))]
-      (cons item rest))
+    (for [head coll, tail (permutations (disj coll head))]
+      (cons head tail))
     (list coll)))
 
 (def distances
