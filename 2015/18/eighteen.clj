@@ -13,21 +13,21 @@
 
 (def on \#)
 (def off \.)
-(defn is-on? [light] (= on light))
+(defn on? [light] (= on light))
 
-(defn on-count [grid]
-  (->> (flatten grid)
-       (filter is-on?)
+(defn on-count [lights]
+  (->> (flatten lights)
+       (filter on?)
        (count)))
 
-(defn neighbor-on-count [grid pos]
+(defn neighbor-on-count [lights pos]
   (->> (neighbors pos)
-       (map #(get-in grid %))
-       (filter is-on?)
+       (map #(get-in lights %))
+       (filter on?)
        (count)))
 
 (defn next-state [light neighbor-ons]
-  (if (is-on? light)
+  (if (on? light)
     (if (<= 2 neighbor-ons 3) on off)
     (if (= 3 neighbor-ons) on off)))
 
