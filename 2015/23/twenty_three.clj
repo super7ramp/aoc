@@ -20,13 +20,13 @@
 (defmethod interpret :hlf
   [[_op register] state]
   (-> state
-      (update-in [:registers register] #(quot % 2))
+      (update-in [:registers register] quot 2)
       (update :pc inc)))
 
 (defmethod interpret :tpl
   [[_op register] state]
   (-> state
-      (update-in [:registers register] #(* % 3))
+      (update-in [:registers register] * 3)
       (update :pc inc)))
 
 (defmethod interpret :inc
@@ -37,18 +37,18 @@
 
 (defmethod interpret :jmp
   [[_op offset] state]
-  (update state :pc #(+ % offset)))
+  (update state :pc + offset))
 
 (defmethod interpret :jie
   [[_op register offset] state]
   (if (even? (get-in state [:registers register]))
-    (update state :pc #(+ % offset))
+    (update state :pc + offset)
     (update state :pc inc)))
 
 (defmethod interpret :jio
   [[_op register offset] state]
   (if (= 1 (get-in state [:registers register]))
-    (update state :pc #(+ % offset))
+    (update state :pc + offset)
     (update state :pc inc)))
 
 (defn execute [program initial-state]
