@@ -19,7 +19,7 @@ constraint forall(group in groups[2..group_count])(
   sum(weight in groups[1])(weight) == sum(weight in group)(weight));
 
 % go!
-% Solver configuration: Either "COIN-BC" or "HiGHS" or "OR Tools CP-SAT"; "Geocode" struggles, other ones fail
+% Solver configuration: Either "COIN-BC" or "HiGHS" or "OR Tools CP-SAT"; "Gecode" struggles, other ones fail
 solve minimize group1_size*1000+group1_log_qe;
 output ["groups", show(groups), "\n",
         "group 1 qe: ", show(product(weight in groups[1])(weight))];
