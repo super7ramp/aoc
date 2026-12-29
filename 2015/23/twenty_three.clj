@@ -15,7 +15,8 @@
       (let [[register offset] (str/split params #", ")]
         [op register (parse-long offset)]))))
 
-(defmulti interpret ffirst)
+(defmulti interpret
+  (fn [[op] _register] op))
 
 (defmethod interpret :hlf
   [[_op register] state]
