@@ -14,7 +14,6 @@ var float: group1_log_qe = sum(weight in groups[1])(ln(int2float(weight)));
 
 % constraints
 constraint partition_set(groups, weights);
-constraint forall(group in groups)(card(group) > 0);
 constraint forall(group in groups[2..group_count])(
   sum(weight in groups[1])(weight) == sum(weight in group)(weight));
 
